@@ -1,0 +1,24 @@
+{
+  "name": "crossly-plugins",
+  "owner": {
+    "name": "Crossly",
+    "email": "support@crossly.net",
+    "url": "https://crossly.net"
+  },
+  "description": "Crossly's Claude Code plugin: crosslisting, inventory, offers, orders and sales for resellers through the hosted Crossly MCP server.",
+  "plugins": [
+    {
+      "name": "crossly",
+      "source": "./",
+      "description": "Crosspost listings, daily sales report, offers and stock fixes for your Crossly store, through the hosted Crossly MCP server.",
+      "category": "productivity",
+      "tags": [
+        "crossly",
+        "reselling",
+        "ecommerce",
+        "marketplaces",
+        "mcp"
+      ]
+    }
+  ]
+}

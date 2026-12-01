@@ -1,0 +1,33 @@
+name: validate
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: claude plugin validate (official validator)
+        run: npx -y @anthropic-ai/claude-code plugin validate . --strict
+      - name: Skills stay in step with crossly-dev/crossly-skills
+        run: |
+          git clone -q --depth 1 https://github.com/crossly-dev/crossly-skills /tmp/upstream
+          status=0
+          for d in skills/*/; do
+            s=$(basename "$d")
+            if ! diff -u "/tmp/upstream/skills/$s/SKILL.md" "skills/$s/SKILL.md"; then
+              echo "::error file=skills/$s/SKILL.md::differs from crossly-dev/crossly-skills"; status=1
+            fi
+          done
+          exit $status
+      - name: Hosted MCP server answers with an OAuth challenge
+        run: |
+          code=$(curl -s -o /dev/null -w '%{http_code}' -X POST https://crossly.net/mcp -H 'content-type: application/json' -H 'accept: application/json, text/event-stream' -d '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"ci","version":"1"}}}')
+          echo "POST /mcp -> $code"; test "$code" = 401
