@@ -24,14 +24,14 @@ If the Crossly tools (for example `get_me`) are already available, skip to step 
 ```json
 {
   "mcpServers": {
-    "crossly": { "command": "npx", "args": ["-y", "@crossly/mcp"], "env": { "CROSSLY_PAT": "<token>" } }
+    "crossly": { "command": "npx", "args": ["-y", "@crossly/mcp"], "env": { "CROSSLY_PAT": "YOUR_CROSSLY_PAT" } }
   }
 }
 ```
 
 Mint the token at https://crossly.net/settings/api/tokens/new with only the scopes the agent needs. Never write a
 real token into a file that gets committed. Clients that send custom headers can also use the hosted URL with
-`Authorization: Bearer <token>`.
+`Authorization: Bearer YOUR_CROSSLY_PAT`.
 
 No account yet? Sign up free at https://crossly.net/register. Full guide: https://crossly.net/docs/mcp-agent
 

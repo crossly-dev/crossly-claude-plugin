@@ -48,7 +48,7 @@ The same tools run locally with a personal access token
 ```json
 {
   "mcpServers": {
-    "crossly": { "command": "npx", "args": ["-y", "@crossly/mcp"], "env": { "CROSSLY_PAT": "${CROSSLY_PAT}" } }
+    "crossly": { "command": "npx", "args": ["-y", "@crossly/mcp"], "env": { "CROSSLY_PAT": "YOUR_CROSSLY_PAT" } }
   }
 }
 ```
