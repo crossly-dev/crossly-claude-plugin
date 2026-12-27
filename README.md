@@ -1,12 +1,28 @@
-# Crossly for Claude
+<p align="center">
+  <a href="https://crossly.net"><img src="https://crossly.net/logo.png" alt="Crossly" height="64"></a>
+</p>
 
-[![validate](https://github.com/crossly-dev/crossly-claude-plugin/actions/workflows/validate.yml/badge.svg)](https://github.com/crossly-dev/crossly-claude-plugin/actions/workflows/validate.yml) [![license](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+<h1 align="center">Crossly for Claude</h1>
+
+<p align="center">Run your Crossly store from Claude Code: crosspost to 40+ marketplaces, get a daily sales report, answer offers and fix stock through the hosted Crossly MCP server.</p>
+
+<p align="center">
+  <a href="https://crossly.net"><img src="https://raw.githubusercontent.com/crossly-dev/.github/main/badges/official-integration.svg" alt="official integration" height="28"></a><br>
+  <a href="https://github.com/crossly-dev/crossly-claude-plugin/actions/workflows/validate.yml"><img src="https://github.com/crossly-dev/crossly-claude-plugin/actions/workflows/validate.yml/badge.svg" alt="validate" height="20"></a> <a href="https://github.com/crossly-dev/crossly-claude-plugin/blob/main/LICENSE"><img src="https://img.shields.io/github/license/crossly-dev/crossly-claude-plugin" alt="License" height="20"></a>
+</p>
+
+<p align="center">
+  <a href="https://crossly.net/docs">Docs</a> ·
+  <a href="https://crossly.net/docs/mcp-agent">Guide</a> ·
+  <a href="https://crossly.net/register">Free account</a> ·
+  <a href="https://github.com/crossly-dev">All Crossly repos</a>
+</p>
 
 Run your [Crossly](https://crossly.net) store from Claude Code: crosspost listings to eBay, Poshmark, Mercari, Depop,
 Etsy, Shopify and 40+ other marketplaces, get a daily sales report, answer buyer offers and fix stock problems. The
 plugin connects Claude to Crossly's hosted MCP server and adds skills and commands for everyday reselling tasks.
 
-## Install
+## Quick start
 
 ```
 /plugin marketplace add crossly-dev/crossly-claude-plugin
@@ -61,7 +77,6 @@ there and CI keeps them identical.
 
 - MCP and agent guide: https://crossly.net/docs/mcp-agent
 - MCP server source: https://github.com/crossly-dev/crossly-mcp
-- All Crossly developer tools: https://github.com/crossly-dev
 
 ## Support, privacy and terms
 
@@ -72,3 +87,13 @@ there and CI keeps them identical.
 ## License
 
 [MIT](LICENSE)
+
+---
+
+<p align="center">
+  <a href="https://crossly.net"><img src="https://raw.githubusercontent.com/crossly-dev/.github/main/badges/crossly.svg" alt="Crossly"></a>
+</p>
+<p align="center">
+  <b>Crossly</b>: list once, sell everywhere.<br>
+  <a href="https://crossly.net">Website</a> · <a href="https://crossly.net/docs">API docs</a> · <a href="https://github.com/crossly-dev/crossly-sdk">SDK</a> · <a href="https://github.com/crossly-dev/crossly-cli">CLI</a> · <a href="https://github.com/crossly-dev/crossly-mcp">MCP</a> · <a href="https://github.com/crossly-dev">All repos</a>
+</p>
