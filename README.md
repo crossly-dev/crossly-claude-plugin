@@ -7,7 +7,6 @@
 <p align="center">Run your Crossly store from Claude Code: crosspost to 40+ marketplaces, get a daily sales report, answer offers and fix stock through the hosted Crossly MCP server.</p>
 
 <p align="center">
-  <a href="https://github.com/crossly-dev/crossly-claude-plugin/actions/workflows/validate.yml"><img src="https://github.com/crossly-dev/crossly-claude-plugin/actions/workflows/validate.yml/badge.svg" alt="validate" height="20"></a> <a href="https://github.com/crossly-dev/crossly-claude-plugin/blob/main/LICENSE"><img src="https://img.shields.io/github/license/crossly-dev/crossly-claude-plugin" alt="License" height="20"></a>
 </p>
 
 <p align="center">
