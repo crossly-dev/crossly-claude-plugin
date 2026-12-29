@@ -1,6 +1,6 @@
 ---
 name: crossly-setup
-description: Connect an AI agent to a Crossly store and check that its marketplace accounts are ready to sell. Add the hosted Crossly MCP server (https://crossly.net/mcp, OAuth sign-in to Crossly) or the local npx @crossly/mcp server with a personal access token, confirm the connection, then report which marketplace accounts (eBay, Poshmark, Mercari, Depop, Etsy and more) are working, will need attention soon, need reconnecting or are not connected, and tell the seller what to do in the Crossly app for the rest. Use when a seller is setting up Crossly in an agent for the first time, when Crossly tools are missing or return 401, or when asked which marketplaces are connected.
+description: Check that the Crossly tools this plugin provides are working and that the seller's marketplace accounts are ready to sell. Confirms the sign-in to Crossly, then reports which marketplace accounts are working, which need reconnecting in the Crossly app and which are not connected. Use when a seller starts with Crossly, when Crossly tools return a sign-in error, or before a crosspost.
 ---
 
 # Set up Crossly and check the marketplaces
@@ -9,51 +9,20 @@ Crossly (https://crossly.net) lists one inventory on many marketplaces. This ski
 the agent, then checks the state of the seller's marketplace accounts. Adding a new marketplace account, or
 reconnecting one, is done by the seller in the Crossly app; this skill tells them which ones need it.
 
-## 1. Add the Crossly MCP server
+## 1. The Crossly tools come with this plugin
 
-If the Crossly tools (for example `get_analytics_today`) are already available, skip to step 2.
-
-**Hosted (recommended).** Add a remote MCP server named `crossly` with the URL `https://crossly.net/mcp`
-(Streamable HTTP). The client opens a Crossly sign-in page (OAuth); nothing to paste.
-
-```json
-{ "mcpServers": { "crossly": { "url": "https://crossly.net/mcp" } } }
-```
-
-**Local (stdio).** For clients without remote MCP support, run the npm package with a personal access token. It
-needs Node.js 20 or newer (`node --version`) and `npx` on the PATH:
-
-```json
-{
-  "mcpServers": {
-    "crossly": { "command": "npx", "args": ["-y", "@crossly/mcp"], "env": { "CROSSLY_PAT": "<token>" } }
-  }
-}
-```
-
-Mint the token at https://crossly.net/settings/api/tokens/new with only the scopes the agent needs. Never write a
-real token into a file that gets committed. Clients that send custom headers can also use the hosted URL with
-`Authorization: Bearer <token>`.
-
-The two snippets are generic examples. The file and the key differ by client (`mcpServers` in Claude Code and Cursor,
-an `mcp` block in Kilo Code and OpenCode, and so on), so use the client's own MCP settings screen, marketplace
-install or add-server command when it has one, and adapt the snippet to its format otherwise. After adding the
-server, have the seller reload or restart the client (or its MCP servers) and check that the Crossly tools are
-listed before going on.
+This plugin already declares Crossly's hosted server, so there is nothing to add or install. The first time a Crossly
+tool runs, the client opens a Crossly sign-in page (OAuth); the seller signs in and approves the permissions.
 
 No account yet? Sign up free at https://crossly.net/register. Full guide: https://crossly.net/docs/mcp-agent
 
 ## 2. Confirm the connection
 
 Call `get_analytics_today`. It takes no input, changes nothing and returns the seller's checklist counts, so a result
-means the agent is signed in to Crossly. A 401 means the Crossly sign-in expired or the token was revoked. The fix
-depends on how the agent signs in to Crossly:
+means the agent is signed in to Crossly. A 401 means the Crossly sign-in expired or was revoked: reconnect the
+Crossly server in the client so it signs in to Crossly again.
 
-- Hosted with OAuth: reconnect the server in the client so it signs in to Crossly again.
-- A personal access token (the hosted URL with an `Authorization` header, or the local server's `CROSSLY_PAT`): mint a
-  new token, replace the old one in the client's configuration, and reload the server.
-
-A 403 that names a scope means the token or the approved permissions lack that scope.
+A 403 that names a scope means the approved permissions lack that scope: reconnect and approve it.
 
 ## 3. Check the marketplaces
 

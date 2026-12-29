@@ -65,6 +65,29 @@ In clients that support MCP Apps, the server can show interactive views for orde
 checklist. An action in a view that would change something asks you to confirm before it runs. In other clients the
 same tools return plain results.
 
+## What the tools can do in your name
+
+The plugin's server is Crossly's hosted MCP server (`https://crossly.net/mcp`), the same server as the Crossly
+connector. Of its 93 tools, 54 only read. The other 39 act on your Crossly store and, through it, on your marketplace
+accounts. In plain words, they can:
+
+- **Publish.** List an inventory item on your marketplaces, relist stale listings, schedule a listing to go live
+  later, import your existing marketplace listings into Crossly, and retry a publish that failed.
+- **Change.** Edit a listing (price, title, photos, any field) on the marketplaces where it is live, drop prices,
+  create and edit inventory items, change stock counts, fill in missing listing fields, and mark conversations read.
+- **Take down and remove.** End a listing on one or all of its marketplaces, archive an inventory item, discard a
+  failed publish, and cancel a scheduled publish, delist or relist.
+- **Send to buyers.** Reply in a buyer conversation, message an order's buyer, send offers to buyers who liked or
+  watch a listing, make or answer an offer (accepting one completes the sale at that price), share listings, and
+  decline a return request with a reason the buyer reads.
+- **Act on orders.** Mark an order shipped and send its tracking number to the marketplace, change an order's status
+  or note, cancel an order before it ships (which normally refunds the buyer through the marketplace), approve or
+  decline a buyer's cancel request, and open a return record.
+
+They cannot take a payment, buy postage, charge your card, change your Crossly plan or billing, add or remove a
+marketplace account, change who has access to your store, or delete your account. Those are done by you in the
+Crossly app.
+
 ## AI models used
 
 **The skills and commands in this plugin run in Claude itself.** They are instructions that your Claude model follows,
@@ -96,28 +119,9 @@ commands call none of them.
 Crossly tools act on your real store and live marketplace listings. The skills read before they write, show what will
 change, and ask before anything that changes prices, listings, offers or stock.
 
-## Prefer a local server or a token?
-
-Crossly's MCP server also runs locally with a personal access token
-([create one](https://crossly.net/settings/api/tokens/new)). Replace `.mcp.json` with:
-
-```json
-{
-  "mcpServers": {
-    "crossly": { "command": "npx", "args": ["-y", "@crossly/mcp"], "env": { "CROSSLY_PAT": "YOUR_CROSSLY_PAT" } }
-  }
-}
-```
-
-More skills for building on the Crossly API (webhooks, OAuth apps, the buyer API and more) are in
-[crossly-dev/crossly-skills](https://github.com/crossly-dev/crossly-skills). The five skills in this plugin are
-maintained here and written for the hosted server's default tool list; CI checks that every tool they name is in
-that list.
-
 ## Links
 
 - MCP and agent guide: https://crossly.net/docs/mcp-agent
-- MCP server source: https://github.com/crossly-dev/crossly-mcp
 
 ## Support, privacy and terms
 
