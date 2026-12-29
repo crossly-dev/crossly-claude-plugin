@@ -7,9 +7,6 @@
 <p align="center">Run your Crossly store from Claude Code: crosspost to 40+ marketplaces, get a daily sales report, answer offers and fix stock through the hosted Crossly MCP server.</p>
 
 <p align="center">
-</p>
-
-<p align="center">
   <a href="https://crossly.net/docs">Docs</a> ·
   <a href="https://crossly.net/docs/mcp-agent">Guide</a> ·
   <a href="https://crossly.net/register">Free account</a> ·
