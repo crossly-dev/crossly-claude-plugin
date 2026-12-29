@@ -1,5 +1,5 @@
 ---
-description: "Publish a Crossly inventory item to one or more marketplaces. AI disclosure: runs in Claude; some Crossly tools it calls (listing_magic_fill, and crosspost_listing or update_listing for OfferUp attributes) send listing details to an AI model run by the AI provider set for the seller's Crossly account (OpenAI, Anthropic, Google (Gemini), Groq, OpenRouter, xAI, Together AI or their own OpenAI-compatible endpoint), not by Crossly. With none set, no outside AI model is called."
+description: "Publish a Crossly inventory item to one or more marketplaces. AI disclosure: runs in Claude; some Crossly tools it calls (listing_magic_fill, and crosspost_listing or update_listing for OfferUp attributes) send listing details to an AI model run by the AI provider set for the seller's Crossly account (OpenAI, Anthropic, Google, Groq, OpenRouter, xAI, Together AI or their own OpenAI-compatible endpoint), not by Crossly. With none set, no outside AI model is called."
 argument-hint: "[item title, SKU or id] [marketplaces]"
 ---
 

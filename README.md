@@ -63,7 +63,7 @@ accounts. In plain words, they can:
 - **Take down and remove.** End a listing on one or all of its marketplaces, archive an inventory item, discard a
   failed publish, and cancel a scheduled publish, delist or relist.
 - **Send to buyers.** Reply in a buyer conversation, message an order's buyer, send offers to buyers who liked or
-  watch a listing, make or answer an offer (accepting one completes the sale at that price), share listings, and
+  watch a listing, send or answer an offer (accepting one completes the sale at that price), share listings, and
   decline a return request with a reason the buyer reads.
 - **Act on orders.** Mark an order shipped and send its tracking number to the marketplace, change an order's status
   or note, cancel an order before it ships (which normally refunds the buyer through the marketplace), approve or
@@ -81,7 +81,7 @@ and they call the Crossly tools. The plugin ships no model of its own.
 **Some Crossly tools send part of the request to another AI model that Crossly does not run.** That model is run by
 the AI provider set for the seller's account: the seller chooses it in their Crossly settings, or, for a seller whose
 account is managed by a partner and who has set none, that partner chooses it. The provider is one of **OpenAI,
-Anthropic, Google (Gemini), Groq, OpenRouter, xAI or Together AI**, or an OpenAI-compatible endpoint of their own.
+Anthropic, Google, Groq, OpenRouter, xAI or Together AI**, or an OpenAI-compatible endpoint of their own.
 With no provider set, no outside AI model is called.
 
 | Tools | What the AI model does | What the provider receives |
