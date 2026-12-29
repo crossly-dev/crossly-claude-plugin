@@ -10,7 +10,7 @@
     {
       "name": "crossly",
       "source": "./",
-      "description": "Crosspost listings, daily sales report, offers and stock fixes for your Crossly store, through the hosted Crossly MCP server.",
+      "description": "Crosspost inventory items, daily sales report, offers and stock fixes for your Crossly store, through the hosted Crossly MCP server. Some tools send item or message details to an AI model run by the AI provider set for the seller's account, not by Crossly (see the README).",
       "category": "productivity",
       "tags": [
         "crossly",

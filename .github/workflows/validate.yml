@@ -14,19 +14,31 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: claude plugin validate (official validator)
+      - name: claude plugin validate (strict)
         run: npx -y @anthropic-ai/claude-code plugin validate . --strict
-      - name: Skills stay in step with crossly-dev/crossly-skills
+      - name: Skills, commands and README name only tools in the hosted server's default list
+        # The plugin uses the default tool list of https://crossly.net/mcp, so a tool named here must be in it.
+        # Every backticked snake_case word in a .md file is read as a tool name.
         run: |
-          git clone -q --depth 1 https://github.com/crossly-dev/crossly-skills /tmp/upstream
-          status=0
-          for d in skills/*/; do
-            s=$(basename "$d")
-            if ! diff -u "/tmp/upstream/skills/$s/SKILL.md" "skills/$s/SKILL.md"; then
-              echo "::error file=skills/$s/SKILL.md::differs from crossly-dev/crossly-skills"; status=1
-            fi
-          done
-          exit $status
+          curl -sf -X POST https://crossly.net/mcp -H 'content-type: application/json' -H 'accept: application/json, text/event-stream' -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}' > "$RUNNER_TEMP/tools.raw"
+          node - "$RUNNER_TEMP/tools.raw" <<'EOF'
+          const fs = require('fs'), path = require('path');
+          let raw = fs.readFileSync(process.argv[2], 'utf8');
+          if (!raw.trim().startsWith('{')) raw = raw.split('\n').filter((l) => l.startsWith('data:')).map((l) => l.slice(5)).join('');
+          const live = new Set(JSON.parse(raw).result.tools.map((t) => t.name));
+          if (live.size < 20) { console.log(`::error::tools/list returned only ${live.size} tools`); process.exit(1); }
+          const files = ['README.md'];
+          const walk = (d) => { for (const e of fs.readdirSync(d, { withFileTypes: true })) { const p = path.join(d, e.name); if (e.isDirectory()) walk(p); else if (p.endsWith('.md')) files.push(p); } };
+          walk('commands'); walk('skills');
+          let bad = 0;
+          for (const f of files) {
+            for (const m of fs.readFileSync(f, 'utf8').matchAll(/`([a-z][a-z0-9]*(?:_[a-z0-9]+)+)`/g)) {
+              if (!live.has(m[1])) { console.log(`::error file=${f}::${m[1]} is not in the default tool list of https://crossly.net/mcp`); bad++; }
+            }
+          }
+          console.log(`${files.length} files checked against ${live.size} live tools, ${bad} unknown`);
+          process.exit(bad ? 1 : 0);
+          EOF
       - name: Hosted MCP server answers a tool call with an OAuth challenge
         # initialize and tools/list are public (they describe the server); calling a tool needs a sign-in.
         run: |
