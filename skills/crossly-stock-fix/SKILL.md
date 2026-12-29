@@ -5,7 +5,7 @@ description: Find and fix inventory and stock problems in a Crossly store with t
 
 # Stock problems and fixes
 
-Needs the Crossly MCP server (see **crossly-setup**). Fixes change what buyers can order, so show each change and get
+Needs the Crossly MCP server (see **crossly-connection-check**). Fixes change what buyers can order, so show each change and get
 approval first. Work from the most urgent problem down.
 
 ## 1. Sold but still live (double-sale risk)
@@ -14,7 +14,7 @@ approval first. Work from the most urgent problem down.
 with what happened on each marketplace. `list_listings` with status sold and `stillLive` true finds the same risk
 from the listing side.
 
-Explain each failure (often a marketplace account that needs reconnecting, see **crossly-setup**) and, once approved,
+Explain each failure (often a marketplace account that needs reconnecting, see **crossly-connection-check**) and, once approved,
 call `retry_delist_outcome` with the sale id and the marketplace. A result saying it is already delisted means
 nothing is left to do.
 

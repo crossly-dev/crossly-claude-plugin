@@ -10,9 +10,7 @@ reselling tasks.
 This plugin is made and maintained by Crossly. Marketplace names are used only to say where Crossly can list; they
 are trademarks of their owners.
 
-## Quick start
-
-Add Crossly from the Claude plugin directory.
+## Getting started
 
 The first time Claude uses a Crossly tool, Claude Code opens a Crossly sign-in page (OAuth). Sign in to Crossly and
 approve the permissions it lists; there is no API key to copy. You can also open the list of connected servers and pick **crossly** to sign in up front.
@@ -29,7 +27,7 @@ The plugin can tell you which of your accounts are working and which need your a
 | Component | What it does |
 | --- | --- |
 | MCP server `crossly` | Crossly's hosted MCP server at `https://crossly.net/mcp` (Streamable HTTP, OAuth 2.1 with PKCE), with its default tool list. |
-| Skill `crossly-setup` | Confirms the connection to Crossly, reports which marketplace accounts are working, need attention soon, need reconnecting or are not connected, and says what to do in the Crossly app for the rest. |
+| Skill `crossly-connection-check` | Confirms the connection to Crossly, reports which marketplace accounts are working, need attention soon, need reconnecting or are not connected, and says what to do in the Crossly app for the rest. |
 | Skill `crossly-crosspost-listing` | Finds an inventory item, checks the marketplace accounts, gathers required fields, confirms, publishes, follows the publishing jobs and reports each result. Uses AI tools, see [AI models used](#ai-models-used). |
 | Skill `crossly-daily-sales-report` | Today's checklist, sales, revenue and net profit, the split by marketplace, and what needs a decision. Read-only. |
 | Skill `crossly-handle-offers` | Storefront and marketplace offers checked against each listing's floor price; nothing is sent without your approval. |

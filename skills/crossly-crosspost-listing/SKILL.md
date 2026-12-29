@@ -5,7 +5,7 @@ description: "Publish a Crossly inventory item to one or more marketplaces (eBay
 
 # Crosspost an inventory item
 
-Needs the Crossly MCP server (see **crossly-setup**). Crossposting puts real listings in front of buyers, so confirm
+Needs the Crossly MCP server (see **crossly-connection-check**). Crossposting puts real listings in front of buyers, so confirm
 before publishing.
 
 What this skill does: it publishes an item from the seller's Crossly inventory to the marketplaces they choose, by
@@ -33,7 +33,7 @@ Show the title, price, quantity, number of photos and the marketplaces the item 
 1. Ask which marketplaces to publish to, or offer the ones with a working account.
 2. `list_platform_accounts` shows each marketplace account and its status; `get_connections_health` shows when each
    was last seen working. Publishing to a marketplace where the seller has no working account fails.
-3. For a marketplace that is not connected or needs reconnecting, point to **crossly-setup** (the seller fixes it in
+3. For a marketplace that is not connected or needs reconnecting, point to **crossly-connection-check** (the seller fixes it in
    the Crossly app) and leave that marketplace out.
 
 ## 3. Gather the fields

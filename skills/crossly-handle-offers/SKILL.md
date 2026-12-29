@@ -5,7 +5,7 @@ description: Review open buyer offers across a Crossly store and accept, counter
 
 # Handle offers
 
-Needs the Crossly MCP server (see **crossly-setup**). Accepting an offer sells the item at that price and is usually
+Needs the Crossly MCP server (see **crossly-connection-check**). Accepting an offer sells the item at that price and is usually
 irreversible, so every response needs the seller's explicit approval.
 
 ## 1. Collect open offers

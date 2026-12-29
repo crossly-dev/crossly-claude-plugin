@@ -5,7 +5,7 @@ description: Produce a short daily (or weekly or monthly) sales report for a Cro
 
 # Daily sales report
 
-Needs the Crossly MCP server (see **crossly-setup**). Everything here is read-only.
+Needs the Crossly MCP server (see **crossly-connection-check**). Everything here is read-only.
 
 ## 1. Pick the period
 

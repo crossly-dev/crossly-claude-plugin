@@ -1,9 +1,9 @@
 ---
-name: crossly-setup
+name: crossly-connection-check
 description: Check that the Crossly tools this plugin provides are working and that the seller's marketplace accounts are ready to sell. Confirms the sign-in to Crossly, then reports which marketplace accounts are working, which need reconnecting in the Crossly app and which are not connected. Use when a seller starts with Crossly, when Crossly tools return a sign-in error, or before a crosspost.
 ---
 
-# Set up Crossly and check the marketplaces
+# Check the Crossly connection and the marketplaces
 
 Crossly (https://crossly.net) lists one inventory on many marketplaces. This skill gets the Crossly tools working in
 the agent, then checks the state of the seller's marketplace accounts. Adding a new marketplace account, or
