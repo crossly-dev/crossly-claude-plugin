@@ -3,7 +3,7 @@ description: "Publish a Crossly inventory item to one or more marketplaces. AI d
 argument-hint: "[item title, SKU or id] [marketplaces]"
 ---
 
-Crosspost the item described here: $ARGUMENTS
+Crosspost the item the seller named after this command (a title, SKU or id, and optionally the marketplaces). If they named none, ask which item.
 
 Follow the crossly-crosspost-listing skill: find the inventory item, check that the marketplace accounts are working,
 gather the required fields with the seller's approval, confirm exactly what will be published, then crosspost, follow

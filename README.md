@@ -1,17 +1,6 @@
-<p align="center">
-  <a href="https://crossly.net"><img src="https://crossly.net/logo.png" alt="Crossly" height="64"></a>
-</p>
+# Crossly for Claude
 
-<h1 align="center">Crossly for Claude</h1>
-
-<p align="center">Run your Crossly store from Claude Code: crosspost to 40+ marketplaces, get a daily sales report, answer offers and fix stock through the hosted Crossly MCP server.</p>
-
-<p align="center">
-  <a href="https://crossly.net/docs">Docs</a> ·
-  <a href="https://crossly.net/docs/mcp-agent">Guide</a> ·
-  <a href="https://crossly.net/register">Free account</a> ·
-  <a href="https://github.com/crossly-dev">All Crossly repos</a>
-</p>
+[Docs](https://crossly.net/docs) · [Guide](https://crossly.net/docs/mcp-agent) · [Free account](https://crossly.net/register)
 
 Run your [Crossly](https://crossly.net) store from Claude Code: crosspost inventory items to eBay, Poshmark, Mercari,
 Depop, Etsy, Shopify and 40+ marketplaces in all, get a daily sales report, answer buyer offers and fix stock
@@ -23,14 +12,10 @@ are trademarks of their owners.
 
 ## Quick start
 
-```
-/plugin marketplace add crossly-dev/crossly-claude-plugin
-/plugin install crossly@crossly-plugins
-```
+Add Crossly from the Claude plugin directory.
 
 The first time Claude uses a Crossly tool, Claude Code opens a Crossly sign-in page (OAuth). Sign in to Crossly and
-approve the permissions it lists; there is no API key to copy. You can also run `/mcp` and pick **crossly** to sign
-in up front.
+approve the permissions it lists; there is no API key to copy. You can also open the list of connected servers and pick **crossly** to sign in up front.
 
 You need a Crossly account (free at https://crossly.net/register). The tools act on the store you sign in to, and only
 within the permissions you approved on the sign-in page. Revoke access any time in Crossly under Settings → API &
@@ -50,8 +35,8 @@ The plugin can tell you which of your accounts are working and which need your a
 | Skill `crossly-handle-offers` | Storefront and marketplace offers checked against each listing's floor price; nothing is sent without your approval. |
 | Skill `crossly-stock-fix` | Failed delists after a sale, the listing issue queue, stock corrections after a recount, failed publishes and takedowns. |
 | Command `/crossly:today` | Today's sales, orders to ship, open offers and anything that needs a decision. Read-only. |
-| Command `/crossly:crosspost` | Publish an inventory item: `/crossly:crosspost "Nike Air Max 90" poshmark depop`. Uses AI tools, see [AI models used](#ai-models-used). |
-| Command `/crossly:offers` | Review open offers, optionally with a rule: `/crossly:offers never below 80%`. |
+| Command `/crossly:crosspost` | Publish an inventory item; name the item and the marketplaces after it. Uses AI tools, see [AI models used](#ai-models-used). |
+| Command `/crossly:offers` | Review open offers, optionally with a rule such as "never below 80%". |
 
 Try: "Show my sales for the last 7 days", "List my newest inventory item on Mercari", or `/crossly:today`.
 
@@ -135,10 +120,4 @@ change, and ask before anything that changes prices, listings, offers or stock.
 
 ---
 
-<p align="center">
-  <a href="https://crossly.net"><img src="https://raw.githubusercontent.com/crossly-dev/.github/main/badges/crossly.svg" alt="Crossly"></a>
-</p>
-<p align="center">
-  <b>Crossly</b>: list once, sell everywhere.<br>
-  <a href="https://crossly.net">Website</a> · <a href="https://crossly.net/docs">API docs</a> · <a href="https://github.com/crossly-dev/crossly-sdk">SDK</a> · <a href="https://github.com/crossly-dev/crossly-cli">CLI</a> · <a href="https://github.com/crossly-dev/crossly-mcp">MCP</a> · <a href="https://github.com/crossly-dev">All repos</a>
-</p>
+**Crossly**: list once, sell everywhere. [Website](https://crossly.net) · [API docs](https://crossly.net/docs)

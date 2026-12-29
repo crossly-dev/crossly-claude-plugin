@@ -11,7 +11,7 @@ reconnecting one, is done by the seller in the Crossly app; this skill tells the
 
 ## 1. The Crossly tools come with this plugin
 
-This plugin already declares Crossly's hosted server, so there is nothing to add or install. The first time a Crossly
+This plugin already declares Crossly's hosted server, so there is nothing to add. The first time a Crossly
 tool runs, the client opens a Crossly sign-in page (OAuth); the seller signs in and approves the permissions.
 
 No account yet? Sign up free at https://crossly.net/register. Full guide: https://crossly.net/docs/mcp-agent

@@ -49,7 +49,7 @@ Ask the seller for anything that is missing. Never invent a price, brand, size o
 
 ## 4. Confirm and publish
 
-State exactly what will happen, for example "List *Nike Air Max 90, size 10* at $85 on Poshmark and Depop", and wait
+State exactly what will happen, for example "List *Nike Air Max 90, size 10* at 85 dollars on Poshmark and Depop", and wait
 for a yes.
 
 Call `crosspost_listing` with `inventoryItemId`, `platforms` and `data` (at least title, description, price and

@@ -1,7 +1,7 @@
 {
   "name": "crossly",
   "displayName": "Crossly",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "description": "Run your Crossly store from Claude via Crossly's hosted MCP server. Its tools can publish, edit and take down your marketplace listings, change stock, send messages and offers to buyers, and ship or cancel orders; they cannot take payments or change access. Some tools send photos, listing details or messages to an AI model run by the AI provider set for your Crossly account (OpenAI, Anthropic, Google, Groq, OpenRouter, xAI, Together AI or your own endpoint), not by Crossly.",
   "author": {
     "name": "Crossly",
